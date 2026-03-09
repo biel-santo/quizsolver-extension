@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>QuizSolver</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    width: 300px;
+    background: #0f0f18;
+    color: #e0e0f0;
+    font-family: 'Segoe UI', system-ui, sans-serif;
+  }
+  .header {
+    background: #12121e;
+    padding: 14px 16px;
+    border-bottom: 1px solid #1e1e30;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .logo-icon { width: 28px; height: 28px; color: #7fff5f; flex-shrink: 0; }
+  .header-text h1 { font-size: 13px; font-weight: 700; color: #7fff5f; letter-spacing: 0.05em; }
+  .header-text p { font-size: 10px; color: #4a4a6a; margin-top: 1px; }
+
+  .body { padding: 14px 16px; }
+
+  .shortcut-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(127,255,95,0.08);
+    border: 1px solid rgba(127,255,95,0.2);
+    border-radius: 8px;
+    padding: 8px 12px;
+    margin-bottom: 14px;
+    width: 100%;
+  }
+  .shortcut-badge svg { width: 13px; height: 13px; color: #7fff5f; flex-shrink: 0; }
+  .key {
+    background: #1e1e30;
+    border: 1px solid #2e2e4a;
+    border-radius: 4px;
+    padding: 2px 6px;
+    font-size: 11px;
+    font-weight: 700;
+    color: #7fff5f;
+    font-family: monospace;
+  }
+  .shortcut-text { font-size: 11px; color: #7888aa; }
+
+  .section-label {
+    font-size: 10px;
+    color: #4a4a6a;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .section-label svg { width: 11px; height: 11px; }
+
+  .input-wrap { position: relative; }
+  .input-wrap svg {
+    position: absolute;
+    left: 9px; top: 50%;
+    transform: translateY(-50%);
+    width: 13px; height: 13px;
+    color: #3a3a5a;
+    pointer-events: none;
+  }
+  input[type="password"] {
+    width: 100%;
+    background: #12121e;
+    border: 1px solid #1e1e30;
+    border-radius: 8px;
+    color: #e0e0f0;
+    font-size: 12px;
+    padding: 8px 10px 8px 30px;
+    outline: none;
+    font-family: monospace;
+    transition: border-color 0.2s;
+  }
+  input[type="password"]:focus { border-color: #7fff5f; }
+  input::placeholder { color: #3a3a5a; }
+
+  .btn {
+    width: 100%;
+    margin-top: 8px;
+    background: #7fff5f;
+    color: #0a0a0f;
+    border: none;
+    border-radius: 8px;
+    padding: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: opacity 0.15s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+  .btn svg { width: 13px; height: 13px; }
+  .btn:hover { opacity: 0.85; }
+
+  .status { font-size: 11px; text-align: center; margin-top: 6px; min-height: 16px; color: #7fff5f; display: flex; align-items: center; justify-content: center; gap: 4px; }
+  .status svg { width: 11px; height: 11px; }
+
+  .divider { border: none; border-top: 1px solid #1e1e30; margin: 14px 0; }
+
+  .how-to { display: flex; flex-direction: column; gap: 8px; }
+  .step { display: flex; align-items: flex-start; gap: 8px; }
+  .step-icon {
+    background: #1e1e30;
+    border-radius: 6px;
+    width: 22px; height: 22px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .step-icon svg { width: 12px; height: 12px; color: #5fc4ff; }
+  .step-text { font-size: 11px; color: #7888aa; line-height: 1.5; padding-top: 3px; }
+  .step-text strong { color: #c0c0e0; }
+
+  .api-note {
+    font-size: 10px;
+    color: #3a3a5a;
+    margin-top: 10px;
+    text-align: center;
+    line-height: 1.6;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    flex-wrap: wrap;
+  }
+  .api-note a { color: #5fc4ff; text-decoration: none; }
+  .api-note svg { width: 10px; height: 10px; color: #3a3a5a; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <!-- Zap icon -->
+  <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+  </svg>
+  <div class="header-text">
+    <h1>QuizSolver</h1>
+    <p>Responde questões automaticamente</p>
+  </div>
+</div>
+
+<div class="body">
+
+  <!-- Shortcut badge -->
+  <div class="shortcut-badge">
+    <!-- Keyboard icon -->
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
+    </svg>
+    <span class="key">Alt</span>
+    <span style="color:#3a3a5a">+</span>
+    <span class="key">S</span>
+    <span class="shortcut-text">— selecione e pressione</span>
+  </div>
+
+  <!-- API Key -->
+  <div class="section-label">
+    <!-- Settings icon -->
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:#4a4a6a">
+      <circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14"/>
+    </svg>
+    Configuração
+  </div>
+
+  <div class="input-wrap">
+    <!-- Key icon -->
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/>
+    </svg>
+    <input type="password" id="apiKey" placeholder="sk-ant-api... (chave da Anthropic)" />
+  </div>
+
+  <button class="btn" id="saveBtn">
+    <!-- Save icon -->
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/>
+    </svg>
+    Salvar chave
+  </button>
+  <div class="status" id="status"></div>
+
+  <hr class="divider">
+
+  <!-- How to -->
+  <div class="section-label">
+    <!-- Info icon -->
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:#4a4a6a">
+      <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+    </svg>
+    Como usar
+  </div>
+
+  <div class="how-to">
+    <div class="step">
+      <div class="step-icon">
+        <!-- MousePointer icon -->
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 3l7.07 16.97 2.51-7.39 7.39-2.51L3 3z"/><path d="M13 13l6 6"/>
+        </svg>
+      </div>
+      <div class="step-text"><strong>Selecione</strong> o texto da questão na tela</div>
+    </div>
+    <div class="step">
+      <div class="step-icon">
+        <!-- Command / shortcut icon -->
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+        </svg>
+      </div>
+      <div class="step-text">Pressione <strong>Alt + S</strong> no teclado</div>
+    </div>
+    <div class="step">
+      <div class="step-icon">
+        <!-- MessageSquare icon -->
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+        </svg>
+      </div>
+      <div class="step-text">Resposta aparece no <strong>canto da tela</strong> — sem sair da página!</div>
+    </div>
+  </div>
+
+  <p class="api-note">
+    <!-- ExternalLink icon -->
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/>
+    </svg>
+    Chave grátis em <a href="https://console.groq.com" target="_blank">console.groq.com</a>
+    &nbsp;·&nbsp; salva só no seu navegador
+  </p>
+
+</div>
+
+<script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,163 @@
+#qs-overlay {
+  position: fixed;
+  z-index: 2147483647;
+  bottom: 28px;
+  right: 28px;
+  width: 320px;
+  background: #0f0f18;
+  border: 1px solid #7fff5f;
+  border-radius: 14px;
+  box-shadow: 0 8px 40px rgba(0,0,0,0.6), 0 0 0 1px rgba(127,255,95,0.1);
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  overflow: hidden;
+  transition: all 0.25s cubic-bezier(0.34,1.56,0.64,1);
+  transform: scale(0.85) translateY(20px);
+  opacity: 0;
+  pointer-events: none;
+}
+#qs-overlay.qs-visible {
+  transform: scale(1) translateY(0);
+  opacity: 1;
+  pointer-events: all;
+}
+#qs-header {
+  background: #12121e;
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #1e1e30;
+  cursor: move;
+}
+#qs-title {
+  font-size: 11px;
+  font-weight: 700;
+  color: #7fff5f;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+#qs-close {
+  background: none;
+  border: none;
+  color: #4a4a6a;
+  cursor: pointer;
+  font-size: 16px;
+  line-height: 1;
+  padding: 0;
+  transition: color 0.15s;
+}
+#qs-close:hover { color: #ff5fa0; }
+#qs-body { padding: 14px; }
+#qs-loading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #5a5a8a;
+  font-size: 12px;
+  padding: 8px 0;
+}
+.qs-spinner {
+  width: 16px; height: 16px;
+  border: 2px solid #1e1e30;
+  border-top-color: #7fff5f;
+  border-radius: 50%;
+  animation: qs-spin 0.6s linear infinite;
+  flex-shrink: 0;
+}
+@keyframes qs-spin { to { transform: rotate(360deg); } }
+#qs-answer-box {
+  background: rgba(127,255,95,0.07);
+  border-left: 3px solid #7fff5f;
+  border-radius: 0 8px 8px 0;
+  padding: 10px 12px;
+  margin-bottom: 10px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #7fff5f;
+  line-height: 1.4;
+  word-break: break-word;
+}
+#qs-reason {
+  font-size: 12px;
+  color: #8888aa;
+  line-height: 1.6;
+  word-break: break-word;
+}
+#qs-error {
+  background: rgba(255,95,160,0.08);
+  border: 1px solid rgba(255,95,160,0.3);
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 12px;
+  color: #ff5fa0;
+  line-height: 1.5;
+}
+#qs-hint {
+  text-align: center;
+  font-size: 11px;
+  color: #3a3a5a;
+  padding: 8px 0 2px;
+  letter-spacing: 0.05em;
+}
+#qs-copy-btn {
+  margin-top: 10px;
+  background: none;
+  border: 1px solid #1e1e30;
+  color: #5a5a8a;
+  border-radius: 6px;
+  padding: 5px 12px;
+  font-size: 11px;
+  cursor: pointer;
+  transition: all 0.15s;
+  letter-spacing: 0.05em;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+#qs-copy-btn:hover { border-color: #5fc4ff; color: #5fc4ff; }
+#qs-close {
+  background: none;
+  border: none;
+  color: #4a4a6a;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  padding: 2px;
+  transition: color 0.15s;
+}
+#qs-close:hover { color: #ff5fa0; }
+#qs-hint {
+  text-align: center;
+  font-size: 11px;
+  color: #3a3a5a;
+  padding: 8px 0 2px;
+  letter-spacing: 0.05em;
+}
+#qs-hint strong { color: #5a5a8a; }
+
+/* ── Floating trigger button ── */
+#qs-trigger {
+  position: absolute;
+  z-index: 2147483646;
+  display: none;
+  background: #7fff5f;
+  color: #0a0a0f;
+  border: none;
+  border-radius: 20px;
+  padding: 6px 14px;
+  font-size: 12px;
+  font-weight: 700;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.4);
+  white-space: nowrap;
+  transition: transform 0.1s, box-shadow 0.1s;
+  letter-spacing: 0.03em;
+}
+#qs-trigger:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 20px rgba(127,255,95,0.4);
+}
+#qs-trigger:active {
+  transform: scale(0.97);
+}
